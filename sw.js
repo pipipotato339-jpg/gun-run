@@ -1,5 +1,5 @@
 /* GUN RUN: офлайн-кеш застосунку */
-const VERSION = 'zaruba-b9a562661e';
+const VERSION = 'zaruba-2a456ae9df';
 const FONTS = 'zaruba-fonts';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png', './firebase-config.js'];
 
