@@ -99,18 +99,18 @@ emote = function (f, pin) { if (f && !f.isPlayer && typeof pin === 'string' && p
 window.addEventListener('keydown', (e) => { if (!G || !G.player || modalOpen() || UI.cur !== 'battle') return; if (/^Digit[1-8]$/.test(e.code)) { const id = e2Save().sel[+e.code.slice(5) - 1]; if (id) { e.stopImmediatePropagation(); e2Send(id); } } }, true);
 /* ---- вибір 8 емоцій ---- */
 function e2Pick() {
-  const v = e2Save(), cards = Object.keys(E2).map((id) => { const own = v.own.includes(id), on = v.sel.includes(id); return '<button class="e2c' + (on ? ' on' : '') + (own ? '' : ' lock') + '" data-act="e2Tog" data-arg="' + id + '"><img alt="" src="' + e2Url(id) + '"><small>' + esc(E2[id].n) + '</small>' + (on ? '<i>' + (v.sel.indexOf(id) + 1) + '</i>' : '') + (own ? '' : '<em>' + e2Price(id) + '</em>') + '</button>'; }).join('');
+  const v = e2Save(), cards = Object.keys(E2).map((id) => { const own = v.own.includes(id), on = v.sel.includes(id); return '<button class="e2c' + (on ? ' on' : '') + (own ? '' : ' lock') + '" data-act="e2Tog" data-arg="' + id + '"><img alt="" src="' + e2Url(id) + '"><small>' + esc(E2[id].n) + '</small>' + (on ? '<i>' + (v.sel.indexOf(id) + 1) + '</i>' : '') + (own ? '' : '<em>' + (G ? ico('lock') : e2Price(id)) + '</em>') + '</button>'; }).join('');
   openModal({ title: 'Мої емоції', cls: 'wide', body: '<p class="muted">' + 'Торкнись, щоб додати в бій чи прибрати. У бою — до 8 емоцій. Нові емоції є в магазині.' + ' (' + v.sel.length + '/8)</p><div class="e2grid">' + cards + '</div>', onClose: () => { if (G && !G.net) G.paused = false; }, actions: [{ label: 'Готово', c: 'yellow', act: 'closeModal' }] });
 }
 ACT.e2Pick = e2Pick;
 ACT.e2Tog = function (id) {
-  const v = e2Save(); if (!v.own.includes(id)) { ACT.e2Buy(id); return; }
+  const v = e2Save(); if (!v.own.includes(id)) { if (G) { toast('Нові емоції купують у магазині в лобі, а не в бою', ''); return; } ACT.e2Buy(id); return; }
   const i = v.sel.indexOf(id); if (i >= 0) { if (v.sel.length <= 1) return; v.sel.splice(i, 1); } else { if (v.sel.length >= 8) { toast('Уже обрано 8. Спершу прибери одну', 'bad'); return; } v.sel.push(id); }
   Sound.play('click'); saveSoon(); _e2skip = true; closeModal(); e2Pick();
 };
 let _e2skip = false;
 ACT.e2Buy = function (id) {
-  const v = e2Save(), E = E2[id]; if (!E || v.own.includes(id)) return;
+  const v = e2Save(), E = E2[id]; if (!E || v.own.includes(id) || G) return;
   const p = E.p || {}; if ((p.gems && S.gems < p.gems) || (p.coins && S.coins < p.coins)) { toast('Не вистачає', 'bad'); Sound.play('deny'); return; }
   if (p.gems) S.gems -= p.gems; if (p.coins) S.coins -= p.coins; v.own.push(id); if (v.sel.length < 8) v.sel.push(id);
   Sound.play('reward'); toast('🎉 ' + 'Нова емоція' + ': ' + E.n, 'good'); saveSoon(); if (typeof refreshCurrencies === 'function') refreshCurrencies();

@@ -87,7 +87,7 @@ Object.assign(ACT, {
       const fb = NET.fb; if (!fb || !fb.auth || !fb.auth.GoogleAuthProvider) { accShowErr('Вхід через Google недоступний.'); return; }
       const pr = new fb.auth.GoogleAuthProvider(); pr.setCustomParameters({ prompt: 'select_account' });
       try { await NET.auth.signInWithPopup(pr); toast('Вхід виконано', 'good'); }
-      catch (e) { const c = (e && e.code) || ''; if (c.includes('popup-blocked') || c.includes('operation-not-supported') || c.includes('web-storage')) await NET.auth.signInWithRedirect(pr); else if (!c.includes('popup-closed') && !c.includes('cancelled')) throw e; }
+      catch (e) { const c = (e && e.code) || ''; if (c.includes('popup-closed') || c.includes('cancelled')) return; if (c.includes('popup-blocked')) { accShowErr('Браузер заблокував вікно входу. Дозволь спливаючі вікна для цього сайту й натисни ще раз.'); return; } if (c.includes('operation-not-supported') || c.includes('web-storage') || c.includes('internal')) { accShowErr('Тут вхід через Google не працює. Відкрий гру у звичайному Chrome (не з іконки на екрані) або увійди через пошту й пароль.'); return; } throw e; }
     } catch (e) { accShowErr(accErr(e)); }
   },
   async accReset() { const v = accVals(); if (!v.e) { accShowErr('Спершу введи пошту.'); return; } try { await NET.auth.sendPasswordResetEmail(v.e); accShowErr('Лист для зміни пароля надіслано на ' + v.e); } catch (e) { accShowErr(accErr(e)); } },
