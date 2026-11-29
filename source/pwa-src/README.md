@@ -14,10 +14,13 @@ GUN RUN works on phones and computers, installs to your home screen like an app,
 |---|---|
 | **Fighters** | 1001 fighters, handmade and generated. Each has its own attack, super, gadget, star power and hypercharge |
 | **Modes** | Gem Grab, Survival (solo and duo), Gun Ball, Bounty, Heist, Hot Zone, Knockout, Training Ground |
-| **Online** | Rooms with codes, lobby and room chat, friends, clubs, and a leaderboard of real players only |
+| **Online** | PLAY matches you with real players only; rooms with codes; lobby and room chat; real friends and clubs with club chat; leaderboard of real players; rejoin a battle after closing the game; connection indicator |
+| **Bot Battle** | A separate practice mode: pick the mode, allies, enemies and difficulty (no rewards) |
 | **Story** | Part 1 (Undertale-style battles); Part 2 "Souls in Flasks" (18 regions, races, mini-bosses, a final boss); Part 3 "The City" (survive as Richard: hunger, thirst, day and night, buildings you can walk inside) |
 | **Wild World** | Endless islands, resources, crafting, 120 buildings, furniture, gardens, armour, cars, boats, a jetpack, and your own houses and castles with rooms |
 | **Progression** | Fighter levels, Gun Pass, fighter mastery, Star Drops, title collection |
+| **Emotes** | 28 hand-drawn animated emotes with an emote wheel in battle; new emotes in the shop |
+| **Tutorial** | 7 guided steps for new players |
 | **Map maker** | Maps up to 61×41, brush, fill, undo; share maps with other players |
 | **Languages** | Ukrainian, English, Russian, Polish |
 
