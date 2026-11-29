@@ -27,7 +27,7 @@ function bbOpen(mode) {
   let slots = '';
   if (team) slots = '<div class="bb-row"><span>' + 'Союзники' + '</span>' + seg('allies', [0, 1, 2], ['0', '1', '2']) + '<div class="bb-slots">' + Array.from({ length: BB.allies }, (_, i) => slot(0, i)).join('') + '</div></div>' +
     '<div class="bb-row"><span>' + 'Суперники' + '</span>' + seg('foes', [1, 2, 3], ['1', '2', '3']) + '<div class="bb-slots">' + Array.from({ length: BB.foes }, (_, i) => slot(1, i)).join('') + '</div></div>';
-  const body = '<div class="bb-modes">' + modes + '</div>' + slots + '<div class="bb-row"><span>' + 'Складність' + '</span>' + seg('diff', [0, 1, 2, 3], BB_DIFF.map((d) => d[0])) + '</div><p class="muted">' + 'У бою з ботами трофеї не змінюються.' + '</p>';
+  const body = '<div class="bb-modes">' + modes + '</div>' + slots + '<div class="bb-row"><span>' + 'Складність' + '</span>' + seg('diff', [0, 1, 2, 3], BB_DIFF.map((d) => d[0])) + '</div><p class="muted">' + 'Бій з ботами — для тренування: нагород за нього немає.' + '</p>';
   if (modalOpen()) { BB.skip = true; closeModal(); }
   openModal({ title: '🤖 ' + 'Бій з ботами', cls: 'wide', body, actions: [{ label: 'Назад', c: 'dark', act: 'closeModal' }, { label: '▶ ' + 'Почати бій', c: 'yellow', act: 'bbGo' }] });
 }
@@ -66,10 +66,10 @@ startMatch = function (cfg) {
   if (G.modeId === 'ball' || G.modeId === 'heist') for (let team = 0; team < 2; team++) { const bots = G.fighters.filter((f) => f.team === team && f.bot); bots.forEach((f, i) => { f.bot.role = i === bots.length - 1 ? 'def' : 'atk'; }); }
   return r;
 };
-/* трофеї в бою з ботами не змінюються */
+/* за бій з ботами нагород немає: ні трофеїв, ні монет, ні досвіду, ні жетонів, ні майстерності, ні зіркових призів */
 const _amrBB = applyMatchResult;
 applyMatchResult = function (res) {
-  if (G && G.cfg && G.cfg.bb && res) { const t0 = S.b[res.brawler] ? S.b[res.brawler].tr : null, rk = S.ranked ? S.ranked.pts : null; const out = _amrBB(res); if (t0 != null && S.b[res.brawler]) S.b[res.brawler].tr = t0; if (rk != null) S.ranked.pts = rk; if (out && typeof out === 'object' && 'tr' in out) out.tr = 0; saveSoon(); return out; }
+  if (G && G.cfg && G.cfg.bb) return { trophies: 0, xp: 0, tokens: 0, coins: 0, ranked: 0, drop: null, lvlUp: 0, tiers: 0, league: -1, quests: [], bb: 1 };
   return _amrBB(res);
 };
 /* кнопка в лобі */
@@ -81,3 +81,6 @@ setInterval(() => {
 (function () { const st = document.createElement('style'); st.textContent = '#bbBtn .emo{width:34px;height:34px}.bb-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.bb-mode{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:12px;border:3px solid #160c2c;background:linear-gradient(var(--c),rgba(10,6,24,.6));color:#fff;min-width:0;opacity:.65}.bb-mode.on{opacity:1;outline:3px solid #ffe46b}.bb-mode .ico{width:30px;height:30px}.bb-mode b{font:900 12px/1.1 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.bb-mode small{font:700 10px/1 var(--font-body);opacity:.85}' +
   '.bb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.bb-row>span{font:900 14px/1 var(--font-display);color:#fff;min-width:96px}.bb-seg{display:flex;gap:4px}.bb-slots{display:flex;gap:6px}.bb-slot,.bb-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:70px;border-radius:12px;border:3px solid #160c2c;background:#2a1a5a;color:#fff;min-width:0;padding:2px}.bb-slot.set{background:#3a2a8a}.bb-slot img,.bb-cell img{width:40px;height:40px;border-radius:8px}.bb-slot b,.bb-cell b{font:900 26px/1 var(--font-display);color:#ffe46b}.bb-slot small,.bb-cell small{font:800 9px/1.1 var(--font-body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
   '.bb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;max-height:46vh;overflow-y:auto;margin-top:8px}.bb-cell{width:auto}'; document.head.appendChild(st); })();
+/* «Грати ще» після бою з ботами — знову бій з ботами з тими самими налаштуваннями */
+const _ebBB = UI.exitBattle;
+UI.exitBattle = function (again) { const bb = G && G.cfg && G.cfg.bb; if (bb && again) { _ebBB.call(this, false); setTimeout(() => ACT.bbGo(), 50); return; } return _ebBB.call(this, again); };
