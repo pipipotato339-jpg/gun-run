@@ -9,7 +9,41 @@
     "rooms": {
       ".read": "auth != null",
       ".indexOn": ["st"],
-      "$room": {
+      "_top": { ".indexOn": ["v"] },
+      "$room": { ".write": "auth != null" }
+    },
+    "admin": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'pipipotato339@gmail.com'"
+    },
+    "cmaps": {
+      ".read": "auth != null",
+      ".indexOn": ["at"],
+      "$map": { ".write": "auth != null" }
+    },
+    "codes": {
+      ".read": "auth != null",
+      "$code": { ".write": "auth != null" }
+    },
+    "pub": {
+      ".read": "auth != null",
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$fid": { ".write": "auth != null && (auth.uid === $uid || auth.uid === $fid)" }
+      }
+    },
+    "freq": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$from": { ".write": "auth != null && (auth.uid === $uid || auth.uid === $from)" }
+      }
+    },
+    "inv": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null"
       }
     }

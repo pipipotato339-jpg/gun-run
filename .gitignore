@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+source/dist/
+source/pwa/
+source/test/shots/
+.DS_Store
+node_modules/
