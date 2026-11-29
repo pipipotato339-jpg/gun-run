@@ -8,9 +8,17 @@
     },
     "rooms": {
       ".read": "auth != null",
-      ".indexOn": ["st"],
-      "_top": { ".indexOn": ["v"] },
-      "$room": { ".write": "auth != null" }
+      ".indexOn": [
+        "st"
+      ],
+      "_top": {
+        ".indexOn": [
+          "v"
+        ]
+      },
+      "$room": {
+        ".write": "auth != null"
+      }
     },
     "admin": {
       ".read": "auth != null",
@@ -18,32 +26,53 @@
     },
     "cmaps": {
       ".read": "auth != null",
-      ".indexOn": ["at"],
-      "$map": { ".write": "auth != null" }
+      ".indexOn": [
+        "at"
+      ],
+      "$map": {
+        ".write": "auth != null"
+      }
     },
     "codes": {
       ".read": "auth != null",
-      "$code": { ".write": "auth != null" }
+      "$code": {
+        ".write": "auth != null"
+      }
     },
     "pub": {
       ".read": "auth != null",
-      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
     },
     "friends": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        "$fid": { ".write": "auth != null && (auth.uid === $uid || auth.uid === $fid)" }
+        "$fid": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === $fid)"
+        }
       }
     },
     "freq": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        "$from": { ".write": "auth != null && (auth.uid === $uid || auth.uid === $from)" }
+        "$from": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === $from)"
+        }
       }
     },
     "inv": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    },
+    "clubs": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "tr"
+      ],
+      "$club": {
         ".write": "auth != null"
       }
     }
