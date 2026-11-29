@@ -14,7 +14,10 @@
       "_top": {
         ".indexOn": [
           "v"
-        ]
+        ],
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
       },
       "$room": {
         ".write": "auth != null"
