@@ -28,6 +28,8 @@ GUN RUN works on phones and computers, installs to your home screen like an app,
 
 ## Install on your phone
 
+- **Android app (APK):** download [GUN-RUN.apk](https://pipipotato339-jpg.github.io/gun-run/GUN-RUN.apk), open it and allow installing from this source. The app always runs the newest version online and works offline too.
+
 - **Android (Chrome):** open the game → **⋮** menu → **Install app**.
 - **iPhone (Safari):** **Share** → **Add to Home Screen**.
 - **Computer (Chrome / Edge):** click the install icon on the right of the address bar.
@@ -61,6 +63,7 @@ source/
   tools/              helper scripts (translations, icons)
   test/               tests: sim.js runs thousands of bot battles
   pwa-src/            templates for sw.js, the manifest and this README
+  android/            the Android app (a full-screen WebView) and its build script
 ```
 
 ### Build it yourself

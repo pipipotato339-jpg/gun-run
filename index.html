@@ -14278,7 +14278,7 @@ stWin = function (spared) { const B = ST.B; if (B && B.p2 && B.parts && B.pi < B
 
 /* ===================== САМООНОВЛЕННЯ БЕЗ ВТРАТИ ПРОГРЕСУ ===================== */
 /* Гра сама перевіряє, чи на GitHub є новіша версія. Якщо є — чистить лише кеш застосунку (не збереження!) і перезапускається. */
-const APP_STAMP = '1795948720';
+const APP_STAMP = '1795949595';
 /* перевіряємо саме сайт гри (а не GitHub напряму) — тоді нова версія вже точно викладена */
 const UPD_URL = location.origin + location.pathname.replace(/[^/]*$/, '') + 'index.html';
 let _updBusy = false;
@@ -17297,6 +17297,8 @@ SCREENS.friends = function () { if (onlineReady()) return _frCL.call(this); retu
   '.cl-chat .msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}.cl-chat .msg{align-self:flex-start;max-width:80%;background:#3a2a6a;border-radius:12px;padding:6px 10px;color:#fff}.cl-chat .msg.mine{align-self:flex-end;background:#2a8a5a}.cl-chat .msg.sys{align-self:center;background:transparent;color:#cfc3f5;font-style:italic}.cl-chat .msg b{display:block;font:900 11px/1.2 var(--font-body);color:#ffe46b}.cl-chat .msg span{font:700 14px/1.25 var(--font-body)}.cl-in{display:flex;gap:6px}.cl-in .minput{flex:1}.mrow .st.on,.mrow2 .st.on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fe08f}'; document.head.appendChild(st); })();
 /* «Про гру» — актуальний опис */
 ACT.about = function () { openModal({ title: __t(611), body: '<p><b>GUN RUN</b> — ' + __t(4151) + '</p><p>' + __t(4152) + '</p><p class="muted">' + __t(4153) + '</p>', actions: [{ label: __t(635), c: 'yellow', act: 'closeModal' }] }); };
+/* у застосунку для Android не пропонуємо «встановити на робочий стіл» — гра вже встановлена */
+const _isSAapp = isStandalone; isStandalone = function () { return /GunRunApp/.test(navigator.userAgent) || _isSAapp(); };
 
 /* ===================== МОВА ===================== */
 const LANG_LIST = [['uk', __t(792)], ['en', 'English'], ['pl', 'Polski'], ['ru', __t(4154)]];

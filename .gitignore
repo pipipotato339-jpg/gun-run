@@ -5,3 +5,6 @@ source/pwa/
 source/test/shots/
 .DS_Store
 node_modules/
+*.keystore
+source/android/build/
+source/android/assets/
