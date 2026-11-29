@@ -14278,7 +14278,7 @@ stWin = function (spared) { const B = ST.B; if (B && B.p2 && B.parts && B.pi < B
 
 /* ===================== САМООНОВЛЕННЯ БЕЗ ВТРАТИ ПРОГРЕСУ ===================== */
 /* Гра сама перевіряє, чи на GitHub є новіша версія. Якщо є — чистить лише кеш застосунку (не збереження!) і перезапускається. */
-const APP_STAMP = '1795950503';
+const APP_STAMP = '1795950645';
 /* перевіряємо саме сайт гри (а не GitHub напряму) — тоді нова версія вже точно викладена */
 const UPD_URL = location.origin + location.pathname.replace(/[^/]*$/, '') + 'index.html';
 let _updBusy = false;
@@ -17363,7 +17363,7 @@ ACT.theme = function (t) { S.theme = t; saveSoon(); const st = document.getEleme
 })();
 /* 5. У застосунку для Android Google не дозволяє входити через вбудований браузер — показуємо лише вхід поштою */
 const _ashFX = accountSettingsHTML;
-accountSettingsHTML = function () { const h = _ashFX(); if (!/GunRunApp/.test(navigator.userAgent)) return h; return h.replace(/<button[^>]*data-act="accGoogle"[\s\S]*?<\/button>/, '<p class="muted">' + __t(4161) + '</p>'); };
+accountSettingsHTML = function () { const h = _ashFX(); if (!/GunRunApp/.test(navigator.userAgent)) return h; return h.replace(/<p class="muted acc-or">[\s\S]*?<\/p>/, '').replace(/<button[^>]*data-act="accGoogle"[\s\S]*?<\/button>/, '<p class="muted">' + __t(4161) + '</p>'); };
 
 /* ===================== МОВА ===================== */
 const LANG_LIST = [['uk', __t(792)], ['en', 'English'], ['pl', 'Polski'], ['ru', __t(4162)]];

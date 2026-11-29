@@ -61,4 +61,4 @@ ACT.theme = function (t) { S.theme = t; saveSoon(); const st = document.getEleme
 })();
 /* 5. У застосунку для Android Google не дозволяє входити через вбудований браузер — показуємо лише вхід поштою */
 const _ashFX = accountSettingsHTML;
-accountSettingsHTML = function () { const h = _ashFX(); if (!/GunRunApp/.test(navigator.userAgent)) return h; return h.replace(/<button[^>]*data-act="accGoogle"[\s\S]*?<\/button>/, '<p class="muted">' + 'У застосунку вхід через Google недоступний — увійди поштою й паролем.' + '</p>'); };
+accountSettingsHTML = function () { const h = _ashFX(); if (!/GunRunApp/.test(navigator.userAgent)) return h; return h.replace(/<p class="muted acc-or">[\s\S]*?<\/p>/, '').replace(/<button[^>]*data-act="accGoogle"[\s\S]*?<\/button>/, '<p class="muted">' + 'У застосунку вхід через Google недоступний — увійди поштою й паролем.' + '</p>'); };
