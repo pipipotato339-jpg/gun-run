@@ -336,8 +336,8 @@ function boot(hot) {
     return true;
   });
   const steps = [];
-  for (const d of BRAWLERS) steps.push(() => { portraitURL(d.id, 'base', 160); portraitURL(d.id, 'base', 128); portraitURL(d.id, 'base', 96); portraitURL(d.id, 'base', 64); });
-  for (const d of BRAWLERS) for (const s of d.skins) steps.push(() => portraitURL(d.id, s.id, 160));
+  /* готуємо лише потрібне на першому екрані: решта портретів малюється, коли до них догортають */
+  for (const d of BRAWLERS) if (S.b[d.id] && (S.b[d.id].owned || S.icon === d.id) && steps.length < 24) steps.push(() => { portraitURL(d.id, 'base', 160); portraitURL(d.id, 'base', 96); });
   steps.push(() => { R.lobbyBg = buildLobbyBg(); });
   let i = 0; const total = steps.length;
   const fonts = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]).catch(() => {}) : Promise.resolve();

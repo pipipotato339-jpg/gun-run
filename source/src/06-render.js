@@ -260,7 +260,7 @@ function drawEntity(ctx, e, X, Y, ts) {
     if (e.team === p.team && !e.isPlayer) { ctx.strokeStyle = rgba(TEAM_COLORS[0], 0.8); ctx.lineWidth = ts * 0.05; ellPath(ctx, x, y, ts * 0.42, ts * 0.17); ctx.stroke(); }
     else if (e.team !== p.team) { ctx.strokeStyle = rgba(TEAM_COLORS[1], 0.75); ctx.lineWidth = ts * 0.05; ellPath(ctx, x, y, ts * 0.42, ts * 0.17); ctx.stroke(); }
     else { ctx.strokeStyle = rgba('#5dff7a', 0.9); ctx.lineWidth = ts * 0.06; ellPath(ctx, x, y, ts * 0.44, ts * 0.18); ctx.stroke(); }
-    const sc = ts * (e.def.id === 'burmylo' ? 1.12 : 1);
+    const sc = ts * (e.def.id === 'burmylo' ? 1.34 : 1.22);
     if (e.dFace == null) e.dFace = e.facing; else { const df = Math.atan2(Math.sin(e.facing - e.dFace), Math.cos(e.facing - e.dFace)); e.dFace += df * Math.min(1, R.dt * 22); }
     if (e.muzzle > 0 && e.def.attack.kind !== 'melee') { const mk = e.muzzle / 0.09, mx = x + Math.cos(e.facing) * ts * 0.62, my = y - ts * 0.55 + Math.sin(e.facing) * ts * 0.3; ctx.fillStyle = rgba('#fff3a8', 0.85 * mk); starPath(ctx, mx, my, ts * (0.22 + 0.12 * mk), ts * 0.09, 6); ctx.fill(); }
     drawChar(ctx, e.look, x, y, sc, { t: R.t + e.id * 0.7, aim: e.dFace, moving: e.moving, walk: e.walk, flash: e.flash > 0 ? 0.75 : 0, alpha, recoil: e.recoil, z: e.z, boost: e.boostT > 0 });

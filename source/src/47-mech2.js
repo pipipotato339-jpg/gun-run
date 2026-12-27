@@ -56,6 +56,10 @@ makeBullet = function (owner, team, x, y, ang, ab, dmg, isSuper, hyper) {
 };
 function m2Tag(b, owner, m, P) {
   b.m2 = 1; b.m2t = m.t; b.m2a = b.ang; b.m2sp = Math.hypot(b.vx, b.vy);
+  if (m.t === 'curve' && owner && G) { /* дуга починається з відхилення, щоб повернутися точно в ціль */
+    let D = (b.range || 6) * 0.7, bd = 1e9; for (const e of G.fighters) { if (e.dead || e.team === b.team) continue; const d = Math.hypot(e.x - b.x, e.y - b.y), q = Math.abs(((Math.atan2(e.y - b.y, e.x - b.x) - b.ang + Math.PI * 5) % TAU) - Math.PI); if (d < (b.range || 6) && q < 0.35 && d < bd) { bd = d; D = d; } }
+    const a = b.ang - (owner.id % 2 ? 1 : -1) * 1.3 * D / (2 * (b.m2sp || 14)); b.vx = Math.cos(a) * b.m2sp; b.vy = Math.sin(a) * b.m2sp; b.ang = b.m2a = a;
+  }
   if (P === 'pierce' && !b.pierce) { b.pierce = true; b.hit = new Set(); b.dmg *= 0.8; }
   else if (P === 'ricochet') b.bounce = Math.max(b.bounce || 0, 2);
   else if (P === 'boomer' && !b.mxBoom) { b.mxBoom = 1; b.mxRange = (b.range || 6) * 0.85; b.range = (b.range || 6) * 2.2; if (!b.hit) b.hit = new Set(); }
@@ -74,8 +78,8 @@ updateProjs = function (dt) {
     const sp = Math.hypot(p.vx, p.vy); if (sp < 0.01) continue;
     let a = Math.atan2(p.vy, p.vx), s = sp;
     if (p.m2t === 'accel') s = Math.min(p.m2sp * 2.1, sp * (1 + 1.6 * dt));
-    else if (p.m2t === 'zig') { const o = Math.sin(p.life * 13) * 0.55; a = p.m2a + o; }
-    else if (p.m2t === 'curve') { a += dt * 1.5 * ((p.owner && p.owner.id) % 2 ? 1 : -1); p.m2a = a; }
+    else if (p.m2t === 'zig') { const o = Math.cos(p.life * 13) * 0.42 * Math.min(1, 14 / (p.m2sp || 14)); a = p.m2a + o; /* косинус: змійка тримається лінії прицілу, а не зносить убік */ }
+    else if (p.m2t === 'curve') { a += dt * 1.3 * ((p.owner && p.owner.id) % 2 ? 1 : -1); p.m2a = a; }
     else if (p.m2t === 'home') { let best = null, bd = 36; for (const e of G.fighters) { if (e.dead || e.team === p.team || e.invisT > 0) continue; const d2 = dist2(e.x, e.y, p.x, p.y); if (d2 < bd) { bd = d2; best = e; } } if (best) { const want = Math.atan2(best.y - p.y, best.x - p.x); let df = want - a; while (df > Math.PI) df -= TAU; while (df < -Math.PI) df += TAU; a += clamp(df, -3.2 * dt, 3.2 * dt); p.m2a = a; } }
     else continue;
     p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s; p.ang = a;

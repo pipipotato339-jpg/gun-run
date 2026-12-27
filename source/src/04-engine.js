@@ -224,7 +224,8 @@ function fireAbility(f, ab, ang, d, isSuper, hyper) {
       let n = ab.count, sp = ab.spread;
       if (hyper && f.def.id === 'klepka') { n = 14; sp *= 1.3; }
       if (hyper && f.def.id === 'iskra') { n = 5; sp *= 1.4; }
-      for (let i = 0; i < n; i++) { const a = ang + (n === 1 ? 0 : (i / (n - 1) - 0.5) * sp) + rand(-0.02, 0.02); makeBullet(f, f.team, f.x, f.y, a, ab, dmg, isSuper, hyper); }
+      const mid = !isSuper && n > 1 && n % 2 === 0 ? (Math.random() < 0.5 ? 1 : -1) * sp / (n - 1) / 2 : 0; /* парна кількість: одна куля завжди летить точно в приціл */
+      for (let i = 0; i < n; i++) { const a = ang + mid + (n === 1 ? 0 : (i / (n - 1) - 0.5) * sp) + rand(-0.02, 0.02); makeBullet(f, f.team, f.x, f.y, a, ab, dmg, isSuper, hyper); }
       if (isSuper) shake(0.18, f.x, f.y);
       break;
     }

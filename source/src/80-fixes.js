@@ -34,7 +34,7 @@ function themeApply() {
     '.e2c,.bb-slot,.bb-cell,.w1-card,.w1-tab{background:linear-gradient(#2a8a50,#11502e)!important}.e2s{background:linear-gradient(#2fa860,#145a32)!important}.tut-card{background:rgba(8,40,20,.92)!important}';
   document.head.appendChild(st);
 }
-setTimeout(themeApply, 0); setInterval(themeApply, 2000);
+setTimeout(() => themeApply(), 0); setInterval(() => themeApply(), 2000);
 ACT.theme = function (t) { S.theme = t; saveSoon(); const st = document.getElementById('themeGreen'); if (st) st.remove(); themeApply(); if (modalOpen()) ACT.settings('game'); };
 (function () {
   const _set = ACT.settings;

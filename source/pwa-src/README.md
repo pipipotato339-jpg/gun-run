@@ -10,6 +10,8 @@ GUN RUN works on phones and computers, installs to your home screen like an app,
 
 ## Features
 
+- **New Year event (Dec 15 – Jan 14):** daily gifts, a Gift Hunt mini-game, the Ice King boss, a reward track and 16 winter skins
+- **1001 fighters with hand-built 3D models** drawn by a small custom WebGL renderer, each holding the weapon it really attacks with
 | | |
 |---|---|
 | **Fighters** | 1001 fighters, handmade and generated. Each has its own attack, super, gadget, star power and hypercharge |
@@ -23,7 +25,6 @@ GUN RUN works on phones and computers, installs to your home screen like an app,
 | **Tutorial** | 7 guided steps for new players |
 | **Map maker** | Maps up to 61×41, brush, fill, undo; share maps with other players |
 | **Languages** | Ukrainian, English, Russian, Polish |
-
 ---
 
 ## Install on your phone
